@@ -169,6 +169,32 @@ export function App() {
         }
       );
 
+      // Floating background orbs & dots
+      gsap.utils.toArray<HTMLElement>('.bg-orb').forEach((orb, i) => {
+        gsap.to(orb, {
+          x: i % 2 === 0 ? 45 : -45,
+          y: i % 2 === 0 ? -35 : 35,
+          scale: 1.08,
+          duration: 6 + i * 2,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>('.bg-dot').forEach((dot, i) => {
+        gsap.to(dot, {
+          y: i % 2 === 0 ? -28 : 28,
+          x: i % 3 === 0 ? 18 : -18,
+          opacity: 0.75,
+          duration: 3.5 + (i % 4),
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: i * 0.25,
+        });
+      });
+
       ScrollTrigger.refresh();
     }, rootRef);
 
@@ -190,8 +216,21 @@ export function App() {
 
   return (
     <div ref={rootRef} id="top" className="relative min-h-screen bg-[#09090b] text-zinc-100">
-      {/* Subtle Crimson Ambient Glow */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_top,rgba(239,68,68,0.16),transparent_65%)]" />
+      {/* Animated Background Orbs & Floating Dots */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="bg-orb absolute -left-24 top-16 h-72 w-72 rounded-full bg-red-600/20 blur-3xl" />
+        <div className="bg-orb absolute right-[-60px] top-1/3 h-80 w-80 rounded-full bg-rose-600/15 blur-3xl" />
+        <div className="bg-orb absolute bottom-10 left-1/3 h-64 w-64 rounded-full bg-red-500/15 blur-3xl" />
+
+        <span className="bg-dot absolute left-[12%] top-[18%] h-2 w-2 rounded-full bg-red-500/50" />
+        <span className="bg-dot absolute left-[28%] top-[62%] h-1.5 w-1.5 rounded-full bg-rose-400/40" />
+        <span className="bg-dot absolute left-[48%] top-[24%] h-2.5 w-2.5 rounded-full bg-red-400/35" />
+        <span className="bg-dot absolute left-[72%] top-[15%] h-2 w-2 rounded-full bg-red-500/45" />
+        <span className="bg-dot absolute left-[84%] top-[48%] h-1.5 w-1.5 rounded-full bg-white/30" />
+        <span className="bg-dot absolute left-[18%] top-[82%] h-2 w-2 rounded-full bg-rose-500/40" />
+        <span className="bg-dot absolute left-[62%] top-[78%] h-2.5 w-2.5 rounded-full bg-red-500/35" />
+        <span className="bg-dot absolute left-[90%] top-[84%] h-2 w-2 rounded-full bg-red-400/45" />
+      </div>
 
       {/* Navbar */}
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#09090b]/85 backdrop-blur-xl">
