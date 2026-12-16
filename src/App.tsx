@@ -92,61 +92,83 @@ export function App() {
         ease: 'power3.out',
       });
 
-      // Scroll-triggered sections
+      // Scroll-triggered sections (immediateRender: false so nothing stays hidden)
       gsap.utils.toArray<HTMLElement>('.gsap-section').forEach((section) => {
-        gsap.from(section, {
-          y: 30,
-          opacity: 0,
-          duration: 0.7,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 85%',
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          section,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: 'power2.out',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 90%',
+              once: true,
+            },
+          }
+        );
       });
 
       // Skill cards + progress bars
-      gsap.from('.skill-card', {
-        y: 20,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '#skills',
-          start: 'top 80%',
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        '.skill-card',
+        { y: 18, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.5,
+          stagger: 0.06,
+          ease: 'power2.out',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: '#skills',
+            start: 'top 90%',
+            once: true,
+          },
+        }
+      );
 
-      gsap.from('.skill-bar', {
-        scaleX: 0,
-        transformOrigin: 'left center',
-        duration: 0.9,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '#skills',
-          start: 'top 80%',
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        '.skill-bar',
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          transformOrigin: 'left center',
+          duration: 0.85,
+          stagger: 0.06,
+          ease: 'power3.out',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: '#skills',
+            start: 'top 90%',
+            once: true,
+          },
+        }
+      );
 
       // Project cards
-      gsap.from('.project-card', {
-        y: 24,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.12,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '#projects',
-          start: 'top 80%',
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        '.project-card',
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.1,
+          ease: 'power2.out',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: '#projects',
+            start: 'top 90%',
+            once: true,
+          },
+        }
+      );
+
+      ScrollTrigger.refresh();
     }, rootRef);
 
     return () => ctx.revert();
