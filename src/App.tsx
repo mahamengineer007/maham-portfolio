@@ -239,7 +239,7 @@ export function App() {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-rose-600 text-sm font-bold text-white shadow-lg shadow-red-600/25">
               M
             </span>
-            <span>Maham</span>
+            <span>Maham Khan Ghouri</span>
           </a>
 
           <nav className="hidden gap-7 text-sm font-medium text-zinc-400 sm:flex">
@@ -279,7 +279,7 @@ export function App() {
             </div>
 
             <h1 className="hero-animate mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              Hi, I&apos;m <span className="text-red-500">Maham</span>
+              Hi, I&apos;m <span className="text-red-500">Maham Khan Ghouri</span>
             </h1>
 
             <p className="hero-animate mt-3 text-lg font-semibold text-zinc-200">
@@ -314,12 +314,12 @@ export function App() {
             <div className="relative rounded-2xl border border-white/15 bg-zinc-900/90 p-3 shadow-2xl">
               <img
                 src="/images/maham.jpg"
-                alt="Maham"
+                alt="Maham Khan Ghouri"
                 className="aspect-[4/5] w-full rounded-xl object-cover"
               />
               <div className="mt-3 flex items-center justify-between px-1 pb-1">
                 <div>
-                  <div className="text-sm font-bold text-white">Maham</div>
+                  <div className="text-sm font-bold text-white">Maham Khan Ghouri</div>
                   <div className="text-xs text-zinc-400">Islamia University, Pakistan</div>
                 </div>
                 <span className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-xs font-semibold text-red-400">
@@ -496,7 +496,7 @@ export function App() {
                   <div className="text-[11px] font-semibold uppercase tracking-wider text-red-400">
                     Full Name
                   </div>
-                  <div className="mt-0.5 font-semibold text-white">Maham</div>
+                  <div className="mt-0.5 font-semibold text-white">Maham Khan Ghouri</div>
                 </div>
 
                 <div className="pt-3">
@@ -672,7 +672,7 @@ export function App() {
       </main>
 
       <footer className="border-t border-white/10 bg-[#09090b] py-6 text-center text-xs text-zinc-500">
-        © 2026 Maham • BS Software Engineering Student, Islamia University
+        © 2026 Maham Khan Ghouri • BS Software Engineering Student, Islamia University
       </footer>
     </div>
   );
