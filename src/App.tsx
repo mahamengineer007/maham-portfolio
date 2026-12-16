@@ -217,19 +217,19 @@ export function App() {
   return (
     <div ref={rootRef} id="top" className="relative min-h-screen bg-[#09090b] text-zinc-100">
       {/* Animated Background Orbs & Floating Dots */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="bg-orb absolute -left-24 top-16 h-72 w-72 rounded-full bg-red-600/20 blur-3xl" />
-        <div className="bg-orb absolute right-[-60px] top-1/3 h-80 w-80 rounded-full bg-rose-600/15 blur-3xl" />
-        <div className="bg-orb absolute bottom-10 left-1/3 h-64 w-64 rounded-full bg-red-500/15 blur-3xl" />
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="bg-orb absolute -left-24 top-16 h-72 w-72 rounded-full bg-red-600/25 blur-3xl" />
+        <div className="bg-orb absolute right-[-60px] top-1/3 h-80 w-80 rounded-full bg-rose-600/20 blur-3xl" />
+        <div className="bg-orb absolute bottom-10 left-1/3 h-64 w-64 rounded-full bg-red-500/20 blur-3xl" />
 
-        <span className="bg-dot absolute left-[12%] top-[18%] h-2 w-2 rounded-full bg-red-500/50" />
-        <span className="bg-dot absolute left-[28%] top-[62%] h-1.5 w-1.5 rounded-full bg-rose-400/40" />
-        <span className="bg-dot absolute left-[48%] top-[24%] h-2.5 w-2.5 rounded-full bg-red-400/35" />
-        <span className="bg-dot absolute left-[72%] top-[15%] h-2 w-2 rounded-full bg-red-500/45" />
-        <span className="bg-dot absolute left-[84%] top-[48%] h-1.5 w-1.5 rounded-full bg-white/30" />
-        <span className="bg-dot absolute left-[18%] top-[82%] h-2 w-2 rounded-full bg-rose-500/40" />
-        <span className="bg-dot absolute left-[62%] top-[78%] h-2.5 w-2.5 rounded-full bg-red-500/35" />
-        <span className="bg-dot absolute left-[90%] top-[84%] h-2 w-2 rounded-full bg-red-400/45" />
+        <span className="bg-dot absolute left-[12%] top-[18%] h-2.5 w-2.5 rounded-full bg-red-500/70" />
+        <span className="bg-dot absolute left-[28%] top-[62%] h-2 w-2 rounded-full bg-rose-400/60" />
+        <span className="bg-dot absolute left-[48%] top-[24%] h-3 w-3 rounded-full bg-red-400/55" />
+        <span className="bg-dot absolute left-[72%] top-[15%] h-2.5 w-2.5 rounded-full bg-red-500/65" />
+        <span className="bg-dot absolute left-[84%] top-[48%] h-2 w-2 rounded-full bg-white/45" />
+        <span className="bg-dot absolute left-[18%] top-[82%] h-2.5 w-2.5 rounded-full bg-rose-500/60" />
+        <span className="bg-dot absolute left-[62%] top-[78%] h-3 w-3 rounded-full bg-red-500/55" />
+        <span className="bg-dot absolute left-[90%] top-[84%] h-2.5 w-2.5 rounded-full bg-red-400/65" />
       </div>
 
       {/* Navbar */}
@@ -269,7 +269,7 @@ export function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6">
+      <main className="relative z-10 mx-auto max-w-5xl px-6">
         {/* Hero Section */}
         <section className="grid items-center gap-10 py-14 sm:py-20 md:grid-cols-[1.25fr_0.75fr]">
           <div>
