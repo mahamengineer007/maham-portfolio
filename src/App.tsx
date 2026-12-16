@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
   BookOpen,
@@ -63,10 +65,92 @@ const CATEGORIES: ProjectCategory[] = [
   'WordPress & Tutor LMS',
 ];
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function App() {
+  const rootRef = useRef<HTMLDivElement>(null);
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Hero entrance
+      gsap.from('.hero-animate', {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: 'power3.out',
+      });
+
+      gsap.from('.hero-photo', {
+        scale: 0.92,
+        opacity: 0,
+        duration: 0.85,
+        delay: 0.2,
+        ease: 'power3.out',
+      });
+
+      // Scroll-triggered sections
+      gsap.utils.toArray<HTMLElement>('.gsap-section').forEach((section) => {
+        gsap.from(section, {
+          y: 30,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 85%',
+            once: true,
+          },
+        });
+      });
+
+      // Skill cards + progress bars
+      gsap.from('.skill-card', {
+        y: 20,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '#skills',
+          start: 'top 80%',
+          once: true,
+        },
+      });
+
+      gsap.from('.skill-bar', {
+        scaleX: 0,
+        transformOrigin: 'left center',
+        duration: 0.9,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#skills',
+          start: 'top 80%',
+          once: true,
+        },
+      });
+
+      // Project cards
+      gsap.from('.project-card', {
+        y: 24,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.12,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '#projects',
+          start: 'top 80%',
+          once: true,
+        },
+      });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const email = 'mahamengineer007@gmail.com';
 
@@ -82,7 +166,7 @@ export function App() {
   };
 
   return (
-    <div id="top" className="relative min-h-screen bg-[#09090b] text-zinc-100">
+    <div ref={rootRef} id="top" className="relative min-h-screen bg-[#09090b] text-zinc-100">
       {/* Subtle Crimson Ambient Glow */}
       <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_top,rgba(239,68,68,0.16),transparent_65%)]" />
 
@@ -127,25 +211,25 @@ export function App() {
         {/* Hero Section */}
         <section className="grid items-center gap-10 py-14 sm:py-20 md:grid-cols-[1.25fr_0.75fr]">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3.5 py-1.5 text-xs font-semibold text-red-400">
+            <div className="hero-animate inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3.5 py-1.5 text-xs font-semibold text-red-400">
               <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
               BS Software Engineering • 5th Semester • Islamia University
             </div>
 
-            <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            <h1 className="hero-animate mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
               Hi, I&apos;m <span className="text-red-500">Maham</span>
             </h1>
 
-            <p className="mt-3 text-lg font-semibold text-zinc-200">
+            <p className="hero-animate mt-3 text-lg font-semibold text-zinc-200">
               5th Semester Software Engineering Student at Islamia University | Aspiring MERN Stack Developer
             </p>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-400">
+            <p className="hero-animate mt-4 max-w-xl text-base leading-relaxed text-zinc-400">
               I am a university student from Pakistan learning full-stack web development with the
               MERN stack and building clean, practical websites using WordPress and Tutor LMS.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="hero-animate mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-red-600/25 transition hover:bg-red-500"
@@ -163,7 +247,7 @@ export function App() {
           </div>
 
           {/* Student Photo Card */}
-          <div className="relative mx-auto w-full max-w-xs">
+          <div className="hero-photo relative mx-auto w-full max-w-xs">
             <div className="absolute -inset-1 rounded-3xl bg-gradient-to-br from-red-600/30 via-rose-500/10 to-transparent blur-xl" />
             <div className="relative rounded-2xl border border-white/15 bg-zinc-900/90 p-3 shadow-2xl">
               <img
@@ -185,7 +269,7 @@ export function App() {
         </section>
 
         {/* About Me */}
-        <section id="about" className="border-t border-white/10 py-14">
+        <section id="about" className="gsap-section border-t border-white/10 py-14">
           <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-7 sm:p-9">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
               <Sparkles className="h-4 w-4" />
@@ -224,7 +308,7 @@ export function App() {
             {SKILLS.map((skill) => (
               <div
                 key={skill.name}
-                className="rounded-xl border border-white/10 bg-zinc-900/60 p-5 transition hover:border-red-500/35"
+                className="skill-card rounded-xl border border-white/10 bg-zinc-900/60 p-5 transition hover:border-red-500/35"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
@@ -239,7 +323,7 @@ export function App() {
                 </div>
                 <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-zinc-800">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-red-600 to-rose-500"
+                    className="skill-bar h-full rounded-full bg-gradient-to-r from-red-600 to-rose-500"
                     style={{ width: `${skill.percent}%` }}
                   />
                 </div>
@@ -282,7 +366,7 @@ export function App() {
             {filteredProjects.map((project) => (
               <article
                 key={project.title}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-zinc-900/60 p-6 transition hover:border-red-500/40"
+                className="project-card flex flex-col justify-between rounded-2xl border border-white/10 bg-zinc-900/60 p-6 transition hover:border-red-500/40"
               >
                 <div>
                   <span className="inline-block rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-400">
@@ -310,7 +394,7 @@ export function App() {
         </section>
 
         {/* Education */}
-        <section id="education" className="border-t border-white/10 py-14">
+        <section id="education" className="gsap-section border-t border-white/10 py-14">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
             <GraduationCap className="h-4 w-4" />
             Education
@@ -335,7 +419,7 @@ export function App() {
         </section>
 
         {/* Contact */}
-        <section id="contact" className="border-t border-white/10 py-14">
+        <section id="contact" className="gsap-section border-t border-white/10 py-14">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
             <Mail className="h-4 w-4" />
             Get in Touch
