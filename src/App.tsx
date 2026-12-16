@@ -82,38 +82,41 @@ export function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-gradient-to-b from-blue-50/60 via-white to-slate-50 text-slate-800">
+    <div id="top" className="relative min-h-screen bg-[#09090b] text-zinc-100">
+      {/* Subtle Crimson Ambient Glow */}
+      <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_top,rgba(239,68,68,0.16),transparent_65%)]" />
+
       {/* Navbar */}
-      <header className="sticky top-0 z-30 border-b border-blue-100 bg-white/85 backdrop-blur-md">
-        <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <a href="#top" className="flex items-center gap-2 text-lg font-bold text-blue-700">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white shadow-sm">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#09090b]/85 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+          <a href="#top" className="flex items-center gap-2.5 text-lg font-bold text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-rose-600 text-sm font-bold text-white shadow-lg shadow-red-600/25">
               M
             </span>
             <span>Maham</span>
           </a>
 
-          <nav className="hidden gap-7 text-sm font-medium text-slate-600 sm:flex">
-            <a href="#about" className="transition hover:text-blue-600">
+          <nav className="hidden gap-7 text-sm font-medium text-zinc-400 sm:flex">
+            <a href="#about" className="transition hover:text-red-400">
               About
             </a>
-            <a href="#skills" className="transition hover:text-blue-600">
+            <a href="#skills" className="transition hover:text-red-400">
               Skills
             </a>
-            <a href="#projects" className="transition hover:text-blue-600">
+            <a href="#projects" className="transition hover:text-red-400">
               Projects
             </a>
-            <a href="#education" className="transition hover:text-blue-600">
+            <a href="#education" className="transition hover:text-red-400">
               Education
             </a>
-            <a href="#contact" className="transition hover:text-blue-600">
+            <a href="#contact" className="transition hover:text-red-400">
               Contact
             </a>
           </nav>
 
           <a
             href="#contact"
-            className="rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700"
+            className="rounded-lg bg-red-600 px-3.5 py-2 text-xs font-semibold text-white shadow-md shadow-red-600/20 transition hover:bg-red-500"
           >
             Say Hello
           </a>
@@ -124,20 +127,20 @@ export function App() {
         {/* Hero Section */}
         <section className="grid items-center gap-10 py-14 sm:py-20 md:grid-cols-[1.25fr_0.75fr]">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-700">
-              <span className="h-2 w-2 rounded-full bg-blue-600" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3.5 py-1.5 text-xs font-semibold text-red-400">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
               BS Software Engineering • 5th Semester • Islamia University
             </div>
 
-            <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-              Hi, I&apos;m <span className="text-blue-600">Maham</span>
+            <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+              Hi, I&apos;m <span className="text-red-500">Maham</span>
             </h1>
 
-            <p className="mt-3 text-lg font-semibold text-slate-700">
+            <p className="mt-3 text-lg font-semibold text-zinc-200">
               5th Semester Software Engineering Student at Islamia University | Aspiring MERN Stack Developer
             </p>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-400">
               I am a university student from Pakistan learning full-stack web development with the
               MERN stack and building clean, practical websites using WordPress and Tutor LMS.
             </p>
@@ -145,14 +148,14 @@ export function App() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700"
+                className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-red-600/25 transition hover:bg-red-500"
               >
                 View Projects
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-semibold text-blue-700 shadow-sm transition hover:bg-blue-50"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-zinc-200 transition hover:border-red-500/40 hover:bg-white/10"
               >
                 Contact Me
               </a>
@@ -160,8 +163,9 @@ export function App() {
           </div>
 
           {/* Student Photo Card */}
-          <div className="mx-auto w-full max-w-xs">
-            <div className="rounded-2xl border border-blue-100 bg-white p-3 shadow-lg shadow-blue-900/5">
+          <div className="relative mx-auto w-full max-w-xs">
+            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-br from-red-600/30 via-rose-500/10 to-transparent blur-xl" />
+            <div className="relative rounded-2xl border border-white/15 bg-zinc-900/90 p-3 shadow-2xl">
               <img
                 src="/images/maham.jpg"
                 alt="Maham"
@@ -169,10 +173,10 @@ export function App() {
               />
               <div className="mt-3 flex items-center justify-between px-1 pb-1">
                 <div>
-                  <div className="text-sm font-bold text-slate-900">Maham</div>
-                  <div className="text-xs text-slate-500">Islamia University, Pakistan</div>
+                  <div className="text-sm font-bold text-white">Maham</div>
+                  <div className="text-xs text-zinc-400">Islamia University, Pakistan</div>
                 </div>
-                <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
+                <span className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-xs font-semibold text-red-400">
                   5th Sem
                 </span>
               </div>
@@ -181,16 +185,16 @@ export function App() {
         </section>
 
         {/* About Me */}
-        <section id="about" className="border-t border-slate-200/80 py-14">
-          <div className="rounded-2xl border border-blue-100 bg-white p-7 shadow-sm sm:p-9">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
+        <section id="about" className="border-t border-white/10 py-14">
+          <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-7 sm:p-9">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
               <Sparkles className="h-4 w-4" />
               About Me
             </div>
-            <h2 className="mt-2 text-2xl font-bold text-slate-900">
+            <h2 className="mt-2 text-2xl font-bold text-white">
               Learning, Building &amp; Growing Every Day
             </h2>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600">
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-300">
               I am currently a 5th Semester Software Engineering student at Islamia University, Pakistan.
               Right now, I am learning full-stack web development using the MERN Stack (MongoDB, Express,
               React, and Node.js) along with building clean websites using WordPress and Tutor LMS. I enjoy
@@ -200,18 +204,18 @@ export function App() {
         </section>
 
         {/* Skills */}
-        <section id="skills" className="border-t border-slate-200/80 py-14">
+        <section id="skills" className="border-t border-white/10 py-14">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
                 <Code2 className="h-4 w-4" />
                 Technical Skills
               </div>
-              <h2 className="mt-1 text-2xl font-bold text-slate-900">
+              <h2 className="mt-1 text-2xl font-bold text-white">
                 What I&apos;m Learning &amp; Practicing
               </h2>
             </div>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-zinc-400">
               Honest self-assessment based on coursework &amp; projects
             </p>
           </div>
@@ -220,22 +224,22 @@ export function App() {
             {SKILLS.map((skill) => (
               <div
                 key={skill.name}
-                className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-200"
+                className="rounded-xl border border-white/10 bg-zinc-900/60 p-5 transition hover:border-red-500/35"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-sm font-bold text-slate-900">{skill.name}</span>
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                    <span className="text-sm font-bold text-white">{skill.name}</span>
+                    <span className="rounded-md bg-white/5 px-2 py-0.5 text-[11px] font-medium text-zinc-400">
                       {skill.group}
                     </span>
                   </div>
-                  <span className="text-xs font-semibold text-blue-600">
+                  <span className="text-xs font-semibold text-red-400">
                     {skill.level} • {skill.percent}%
                   </span>
                 </div>
-                <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-zinc-800">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-blue-500 to-blue-600"
+                    className="h-full rounded-full bg-gradient-to-r from-red-600 to-rose-500"
                     style={{ width: `${skill.percent}%` }}
                   />
                 </div>
@@ -245,14 +249,14 @@ export function App() {
         </section>
 
         {/* Projects */}
-        <section id="projects" className="border-t border-slate-200/80 py-14">
+        <section id="projects" className="border-t border-white/10 py-14">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
                 <BookOpen className="h-4 w-4" />
                 Student Projects
               </div>
-              <h2 className="mt-1 text-2xl font-bold text-slate-900">
+              <h2 className="mt-1 text-2xl font-bold text-white">
                 Projects &amp; What I Learned
               </h2>
             </div>
@@ -264,8 +268,8 @@ export function App() {
                   onClick={() => setActiveCategory(cat)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                     activeCategory === cat
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'border border-slate-200 bg-white text-slate-600 hover:bg-blue-50 hover:text-blue-700'
+                      ? 'bg-red-600 text-white shadow-sm shadow-red-600/25'
+                      : 'border border-white/10 bg-white/5 text-zinc-300 hover:border-red-500/30 hover:text-white'
                   }`}
                 >
                   {cat}
@@ -278,23 +282,23 @@ export function App() {
             {filteredProjects.map((project) => (
               <article
                 key={project.title}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-200 hover:shadow-md"
+                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-zinc-900/60 p-6 transition hover:border-red-500/40"
               >
                 <div>
-                  <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                  <span className="inline-block rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-400">
                     {project.category}
                   </span>
-                  <h3 className="mt-3 text-lg font-bold text-slate-900">{project.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    <strong className="text-slate-800">What I learned:</strong> {project.learned}
+                  <h3 className="mt-3 text-lg font-bold text-white">{project.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                    <strong className="text-zinc-200">What I learned:</strong> {project.learned}
                   </p>
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">
+                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
+                      className="rounded-md bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300"
                     >
                       {tech}
                     </span>
@@ -306,24 +310,24 @@ export function App() {
         </section>
 
         {/* Education */}
-        <section id="education" className="border-t border-slate-200/80 py-14">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
+        <section id="education" className="border-t border-white/10 py-14">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
             <GraduationCap className="h-4 w-4" />
             Education
           </div>
-          <h2 className="mt-1 text-2xl font-bold text-slate-900">Academic Background</h2>
+          <h2 className="mt-1 text-2xl font-bold text-white">Academic Background</h2>
 
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="mt-6 rounded-2xl border border-white/10 bg-zinc-900/60 p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-lg font-bold text-slate-900">BS Software Engineering</h3>
-                <p className="text-sm font-semibold text-blue-700">Islamia University, Pakistan</p>
+                <h3 className="text-lg font-bold text-white">BS Software Engineering</h3>
+                <p className="text-sm font-semibold text-red-400">Islamia University, Pakistan</p>
               </div>
-              <span className="rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700">
+              <span className="rounded-full border border-red-500/30 bg-red-500/10 px-3.5 py-1 text-xs font-semibold text-red-400">
                 5th Semester (Ongoing)
               </span>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
               Studying core software engineering subjects including Data Structures, Database Systems,
               Object-Oriented Programming, and Web Engineering.
             </p>
@@ -331,37 +335,37 @@ export function App() {
         </section>
 
         {/* Contact */}
-        <section id="contact" className="border-t border-slate-200/80 py-14">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
+        <section id="contact" className="border-t border-white/10 py-14">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
             <Mail className="h-4 w-4" />
             Get in Touch
           </div>
-          <h2 className="mt-1 text-2xl font-bold text-slate-900">Contact Me</h2>
-          <p className="mt-2 text-sm text-slate-600">
+          <h2 className="mt-1 text-2xl font-bold text-white">Contact Me</h2>
+          <p className="mt-2 text-sm text-zinc-400">
             Open to internships, student collaborations, and beginner-friendly WordPress or React projects.
           </p>
 
           <div className="mt-8 grid gap-8 md:grid-cols-2">
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-zinc-900/60 p-6">
               <div className="space-y-5">
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                     Email
                   </div>
                   <div className="mt-1 flex items-center justify-between gap-2">
                     <a
                       href={`mailto:${email}`}
-                      className="text-sm font-semibold text-blue-700 hover:underline"
+                      className="text-sm font-semibold text-red-400 hover:underline"
                     >
                       {email}
                     </a>
                     <button
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300 hover:bg-white/10"
                     >
                       {copied ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-emerald-600" />
+                          <Check className="h-3.5 w-3.5 text-emerald-400" />
                           Copied
                         </>
                       ) : (
@@ -375,14 +379,14 @@ export function App() {
                 </div>
 
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                     LinkedIn
                   </div>
                   <a
                     href="https://linkedin.com"
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:underline"
+                    className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-red-400 hover:underline"
                   >
                     linkedin.com/in/maham
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -390,14 +394,14 @@ export function App() {
                 </div>
 
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                     GitHub
                   </div>
                   <a
                     href="https://github.com/mahamengineer007"
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:underline"
+                    className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-red-400 hover:underline"
                   >
                     github.com/mahamengineer007
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -411,44 +415,44 @@ export function App() {
                 e.preventDefault();
                 setSubmitted(true);
               }}
-              className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              className="space-y-4 rounded-2xl border border-white/10 bg-zinc-900/60 p-6"
             >
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Name</label>
+                <label className="block text-xs font-semibold text-zinc-300">Name</label>
                 <input
                   type="text"
                   required
                   placeholder="Your name"
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500"
+                  className="mt-1 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-red-500"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Email</label>
+                <label className="block text-xs font-semibold text-zinc-300">Email</label>
                 <input
                   type="email"
                   required
                   placeholder="you@example.com"
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500"
+                  className="mt-1 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-red-500"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Message</label>
+                <label className="block text-xs font-semibold text-zinc-300">Message</label>
                 <textarea
                   rows={3}
                   required
                   placeholder="Write your message..."
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500"
+                  className="mt-1 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-red-500"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-red-600/20 transition hover:bg-red-500"
               >
                 <Send className="h-4 w-4" />
                 Send Message
               </button>
               {submitted && (
-                <p className="text-center text-xs font-semibold text-blue-700">
+                <p className="text-center text-xs font-semibold text-red-400">
                   Thank you! Your message has been received.
                 </p>
               )}
@@ -457,7 +461,7 @@ export function App() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+      <footer className="border-t border-white/10 bg-[#09090b] py-6 text-center text-xs text-zinc-500">
         © 2026 Maham • BS Software Engineering Student, Islamia University
       </footer>
     </div>
