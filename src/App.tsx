@@ -167,7 +167,7 @@ export function App() {
             <div className="absolute -inset-1 rounded-3xl bg-gradient-to-br from-red-600/30 via-rose-500/10 to-transparent blur-xl" />
             <div className="relative rounded-2xl border border-white/15 bg-zinc-900/90 p-3 shadow-2xl">
               <img
-                src="/images/maham.png"
+                src="/images/maham.jpg"
                 alt="Maham"
                 className="aspect-[4/5] w-full rounded-xl object-cover"
               />
