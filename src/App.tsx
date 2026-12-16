@@ -9,6 +9,7 @@ import {
   Copy,
   ExternalLink,
   GraduationCap,
+  IdCard,
   Mail,
   Send,
   Sparkles,
@@ -415,28 +416,92 @@ export function App() {
           </div>
         </section>
 
-        {/* Education */}
+        {/* Education & Student Dossier */}
         <section id="education" className="gsap-section border-t border-white/10 py-14">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
             <GraduationCap className="h-4 w-4" />
-            Education
+            Education &amp; Dossier
           </div>
           <h2 className="mt-1 text-2xl font-bold text-white">Academic Background</h2>
 
-          <div className="mt-6 rounded-2xl border border-white/10 bg-zinc-900/60 p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 className="text-lg font-bold text-white">BS Software Engineering</h3>
-                <p className="text-sm font-semibold text-red-400">Islamia University, Pakistan</p>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-lg font-bold text-white">BS Software Engineering</h3>
+                  <p className="text-sm font-semibold text-red-400">
+                    The Islamia University of Bahawalpur
+                  </p>
+                </div>
+                <span className="rounded-full border border-red-500/30 bg-red-500/10 px-3.5 py-1 text-xs font-semibold text-red-400">
+                  5th Semester (Ongoing)
+                </span>
               </div>
-              <span className="rounded-full border border-red-500/30 bg-red-500/10 px-3.5 py-1 text-xs font-semibold text-red-400">
-                5th Semester (Ongoing)
-              </span>
+              <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+                Studying core software engineering subjects including Data Structures, Database Systems,
+                Object-Oriented Programming, and Web Engineering.
+              </p>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-              Studying core software engineering subjects including Data Structures, Database Systems,
-              Object-Oriented Programming, and Web Engineering.
-            </p>
+
+            {/* Student Dossier Card */}
+            <div className="rounded-2xl border border-red-500/30 bg-zinc-900/80 p-6 shadow-lg shadow-red-950/20">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-600 text-white shadow-md shadow-red-600/25">
+                  <IdCard className="h-5 w-5" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Student Dossier</h3>
+              </div>
+
+              <div className="mt-5 space-y-3.5 divide-y divide-white/10 text-sm">
+                <div className="pt-1">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-red-400">
+                    Full Name
+                  </div>
+                  <div className="mt-0.5 font-semibold text-white">Maham</div>
+                </div>
+
+                <div className="pt-3">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-red-400">
+                    Roll Number
+                  </div>
+                  <div className="mt-0.5 font-mono font-semibold text-white">
+                    F24BSEEN1M01183
+                  </div>
+                </div>
+
+                <div className="pt-3">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-red-400">
+                    University
+                  </div>
+                  <div className="mt-0.5 font-semibold text-white">
+                    The Islamia University of Bahawalpur
+                  </div>
+                </div>
+
+                <div className="pt-3">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-red-400">
+                    Campus
+                  </div>
+                  <div className="mt-0.5 font-semibold text-white">
+                    Baghdad-ul-Jadeed Campus
+                  </div>
+                </div>
+
+                <div className="pt-3">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-red-400">
+                    Portfolio Type
+                  </div>
+                  <div className="mt-0.5 font-semibold text-white">
+                    Student Personal Portfolio
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 rounded-xl border border-white/10 bg-[#09090b]/80 p-3.5 text-xs leading-relaxed text-zinc-400">
+                <strong className="text-red-400">Note:</strong> Prepared for academic presentation
+                and coursework evaluation.
+              </div>
+            </div>
           </div>
         </section>
 
